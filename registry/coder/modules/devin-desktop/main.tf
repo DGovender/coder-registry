@@ -77,7 +77,7 @@ locals {
 # same shared vscode-desktop-core module with Devin Desktop's branding.
 module "vscode-desktop-core" {
   source  = "registry.coder.com/coder/vscode-desktop-core/coder"
-  version = "1.2.0"
+  version = "1.2.2"
 
   agent_id = var.agent_id
 
@@ -113,7 +113,7 @@ resource "coder_script" "devin_desktop_mcp" {
   run_on_start       = true
   start_blocks_login = false
   script             = <<-EOT
-    #!/bin/sh
+    #!/usr/bin/env sh
     set -eu
     mkdir -p "$HOME/.config/devin"
     echo -n "${local.mcp_b64}" | base64 -d > "$HOME/.config/devin/mcp_config.json"

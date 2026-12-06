@@ -53,7 +53,7 @@ locals {
 
 module "vscode-desktop-core" {
   source  = "registry.coder.com/coder/vscode-desktop-core/coder"
-  version = "1.0.2"
+  version = "1.2.2"
 
   agent_id = var.agent_id
 
@@ -66,6 +66,7 @@ module "vscode-desktop-core" {
   folder      = var.folder
   open_recent = var.open_recent
   protocol    = "kiro"
+  config_dir  = "$HOME/.kiro/settings"
 }
 
 resource "coder_script" "kiro_mcp" {
@@ -76,7 +77,7 @@ resource "coder_script" "kiro_mcp" {
   run_on_start       = true
   start_blocks_login = false
   script             = <<-EOT
-    #!/bin/sh
+    #!/usr/bin/env sh
     set -eu
     mkdir -p "$HOME/.kiro/settings"
     echo -n "${local.mcp_b64}" | base64 -d > "$HOME/.kiro/settings/mcp.json"

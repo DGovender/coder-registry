@@ -147,6 +147,7 @@ resource "coder_app" "vscode-desktop" {
     "&url=",
     data.coder_workspace.me.access_url,
     "&token=$SESSION_TOKEN",
+    "&windowId=_blank",
   ])
 }
 
@@ -161,7 +162,7 @@ resource "coder_script" "vscode-desktop-mcp" {
   start_blocks_login = false
 
   script = <<-EOT
-    #!/bin/sh
+    #!/usr/bin/env sh
     set -euo pipefail
 
     IDE_CONFIG_FOLDER="${var.config_dir}"
