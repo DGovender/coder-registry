@@ -1,3 +1,43 @@
 [tools]
 bun = "latest"
 terraform = "latest"
+
+[task_templates.template]
+shell = "bash -eu -c"
+usage = 'arg "<template>" help="Template name under registry/darieng/templates"'
+dir = "registry/darieng/templates"
+
+[tasks."template:check"]
+extends = "template"
+description = "Check Terraform formatting and validate a template"
+run = '''
+source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
+terraform fmt -check -diff
+terraform init -backend=false -input=false
+terraform validate
+'''
+
+[tasks."template:push"]
+extends = "template"
+description = "Validate and publish a template to the current Coder deployment"
+confirm = { message = "Push and activate {{ usage.template }} on the current Coder deployment?", default = "no" }
+raw = true
+run = [
+  { task = "template:check", args = ["{{ usage.template }}"] },
+  '''
+source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
+exec coder templates push "$usage_template" -d .
+''',
+]
+
+[tasks."template:image"]
+extends = "template"
+description = "Build the template's build/Dockerfile locally"
+run = '''
+source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
+if [[ ! -f build/Dockerfile ]]; then
+  printf 'Template has no build/Dockerfile: %s\n' "$usage_template" >&2
+  exit 1
+fi
+exec docker build --tag "coder-$usage_template:local-smoke" build
+'''
