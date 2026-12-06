@@ -19,9 +19,7 @@ if [[ "$database_url" != "$expected_database_url" ]]; then
 fi
 
 echo "Resetting the private Coder development database..."
-psql "$database_url" -v ON_ERROR_STOP=1 -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
-psql "$database_url" -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA IF NOT EXISTS drizzle;'
-psql "$database_url" -v ON_ERROR_STOP=1 -c 'CREATE TABLE IF NOT EXISTS drizzle.__drizzle_migrations (id serial PRIMARY KEY, hash text NOT NULL, created_at bigint);'
+psql "$database_url" -v ON_ERROR_STOP=1 -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public; DROP TABLE IF EXISTS drizzle.__drizzle_migrations;'
 
 echo "Applying migrations and baseline data..."
 pnpm db:migrate
