@@ -27,9 +27,14 @@ run = [
   '''
 source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
 icon_args=()
-if [[ $namespace == darieng && $template == bookorbit ]]; then
-  icon_args=(--icon "https://raw.githubusercontent.com/bookorbit/bookorbit/main/docs/images/bookorbit-icon.png")
-fi
+case "$namespace/$template" in
+  darieng/bookorbit)
+    icon_args=(--icon "https://raw.githubusercontent.com/bookorbit/bookorbit/main/docs/images/bookorbit-icon.png")
+    ;;
+  darieng/gram)
+    icon_args=(--icon "https://codeberg.org/GramEditor/gram/raw/commit/68ca5336f6343c2ddbc52d1a2486b02ab560b8f2/crates/gram/resources/app-icon.png")
+    ;;
+esac
 printf 'Publishing %s to the %s Coder organization.\n' "$template" "$template_org"
 exec coder templates push "$template" --org "$template_org" -d . "${icon_args[@]}"
 ''',
