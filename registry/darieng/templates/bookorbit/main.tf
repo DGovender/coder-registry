@@ -40,15 +40,14 @@ data "coder_parameter" "repository_url" {
 }
 
 locals {
-  home_dir                = "/home/node"
-  workspace_dir           = "${local.home_dir}/bookorbit"
-  database_host           = "postgres"
-  database_url            = "postgres://bookorbit:bookorbit@${local.database_host}:5432/bookorbit"
-  workspace_name          = "coder-${data.coder_workspace_owner.me.name}-${lower(data.coder_workspace.me.name)}"
-  database_name           = "${local.workspace_name}-postgres"
-  network_name            = "coder-${data.coder_workspace.me.id}-bookorbit"
-  git_author_name         = coalesce(data.coder_workspace_owner.me.full_name, data.coder_workspace_owner.me.name)
-  git_author_email        = data.coder_workspace_owner.me.email
+  home_dir       = "/home/node"
+  workspace_dir  = "${local.home_dir}/bookorbit"
+  database_host  = "postgres"
+  database_url   = "postgres://bookorbit:bookorbit@${local.database_host}:5432/bookorbit"
+  workspace_name = "coder-${data.coder_workspace_owner.me.name}-${lower(data.coder_workspace.me.name)}"
+  database_name  = "${local.workspace_name}-postgres"
+  network_name   = "coder-${data.coder_workspace.me.id}-bookorbit"
+
   bookorbit_app_subdomain = "bookorbit--${lower(data.coder_workspace.me.name)}--${lower(data.coder_workspace_owner.me.name)}"
   bookorbit_app_url       = replace(trimsuffix(data.coder_workspace.me.access_url, "/"), "://", "://${local.bookorbit_app_subdomain}.")
   setup_script            = <<-EOT
@@ -195,12 +194,7 @@ resource "docker_container" "database" {
 resource "coder_agent" "main" {
   arch = data.coder_provisioner.me.arch
   os   = "linux"
-  env = {
-    GIT_AUTHOR_NAME     = local.git_author_name
-    GIT_AUTHOR_EMAIL    = local.git_author_email
-    GIT_COMMITTER_NAME  = local.git_author_name
-    GIT_COMMITTER_EMAIL = local.git_author_email
-  }
+
 
   metadata {
     display_name = "CPU Usage"
@@ -265,6 +259,15 @@ resource "docker_container" "workspace" {
   }
 
   depends_on = [docker_container.database]
+}
+
+module "git_config" {
+  count                 = data.coder_workspace.me.start_count
+  source                = "registry.coder.com/coder/git-config/coder"
+  version               = "1.0.35"
+  agent_id              = coder_agent.main.id
+  allow_username_change = true
+  allow_email_change    = true
 }
 
 module "git_clone" {

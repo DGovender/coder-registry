@@ -24,6 +24,8 @@ The template builds a Node 24 development image and creates a Docker workspace c
 
 On each workspace start, Coder clones the configured repository if it is not already present, installs locked pnpm dependencies, waits for PostgreSQL, applies migrations, and starts BookOrbit. The BookOrbit app is available through the workspace dashboard on port 5173. VS Code Web opens the cloned project in the browser, while Zed opens it through the Coder SSH configuration.
 
+Git uses your Coder profile for commit authorship by default. You can set a different commit identity in the workspace settings. The selected identity applies throughout that workspace and is written to its persistent `~/.gitconfig` at startup; it does not change which GitHub account authenticates.
+
 Codex CLI is installed with the BookOrbit checkout marked as trusted. Authenticate it inside the workspace with `codex login`. The template does not inject an OpenAI API key or enable Coder AI Gateway.
 
 The BookOrbit app uses Coder's wildcard subdomain, so its development browser origin is configured for Vite, WebSockets, and password-reset links. The template enforces its private `postgres` database URL and `NODE_ENV=development` on startup.
