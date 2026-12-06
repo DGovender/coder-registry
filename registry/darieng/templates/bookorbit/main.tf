@@ -106,6 +106,9 @@ resource "docker_image" "workspace" {
   build {
     context = "${path.module}/build"
   }
+  triggers = {
+    build_context = sha256(join("", [for f in sort(tolist(fileset("${path.module}/build", "**"))) : filesha256("${path.module}/build/${f}")]))
+  }
 }
 
 resource "docker_network" "bookorbit" {
@@ -227,7 +230,7 @@ resource "coder_agent" "main" {
 
 resource "docker_container" "workspace" {
   count      = data.coder_workspace.me.start_count
-  image      = docker_image.workspace.name
+  image      = docker_image.workspace.image_id
   name       = local.workspace_name
   hostname   = data.coder_workspace.me.name
   user       = "node"
