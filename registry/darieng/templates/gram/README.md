@@ -1,6 +1,6 @@
 ---
 display_name: Gram Development
-description: Build and test the Gram editor in a headless Ubuntu Docker workspace with a persistent checkout and local editing via Coder Desktop File Sync.
+description: Build and test Gram in an Ubuntu Docker workspace with a persistent checkout.
 icon: ../../../../.icons/gram.png
 verified: false
 tags: [gram, rust, docker]
