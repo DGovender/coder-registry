@@ -271,7 +271,7 @@ resource "docker_container" "workspace" {
 module "git_clone" {
   count             = data.coder_workspace.me.start_count
   source            = "registry.coder.com/coder/git-clone/coder"
-  version           = "2.0.3"
+  version           = "2.0.5"
   agent_id          = coder_agent.main.id
   url               = data.coder_parameter.repository_url.value
   base_dir          = local.home_dir
@@ -282,7 +282,7 @@ module "git_clone" {
 module "vscode_web" {
   count           = data.coder_workspace.me.start_count
   source          = "registry.coder.com/coder/vscode-web/coder"
-  version         = "1.6.2"
+  version         = "2.0.0"
   agent_id        = coder_agent.main.id
   folder          = local.workspace_dir
   accept_license  = true
@@ -305,7 +305,7 @@ module "zed" {
 module "codex" {
   count    = data.coder_workspace.me.start_count
   source   = "registry.coder.com/coder-labs/codex/coder"
-  version  = "5.4.0"
+  version  = "5.5.2"
   agent_id = coder_agent.main.id
   workdir  = local.workspace_dir
 }

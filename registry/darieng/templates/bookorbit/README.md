@@ -8,7 +8,7 @@ tags: [bookorbit, nodejs, postgres, docker]
 
 # BookOrbit Development
 
-Provision a Docker-based Coder workspace for contributing to [BookOrbit](https://github.com/bookorbit/bookorbit), including Node 24, pnpm, PostgreSQL 18 with pgvector, code-server, and the BookOrbit development server.
+Provision a Docker-based Coder workspace for contributing to [BookOrbit](https://github.com/bookorbit/bookorbit), including Node 24, pnpm, PostgreSQL 18 with pgvector, VS Code Web, and the BookOrbit development server.
 
 ## Prerequisites
 
