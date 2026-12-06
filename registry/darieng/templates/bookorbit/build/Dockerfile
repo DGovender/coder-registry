@@ -6,3 +6,4 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 COPY bookorbit-db-reset /usr/local/bin/bookorbit-db-reset
+RUN sed -i 's/\r$//' /usr/local/bin/bookorbit-db-reset && chmod 0755 /usr/local/bin/bookorbit-db-reset
