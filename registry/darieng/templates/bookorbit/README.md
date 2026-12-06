@@ -1,7 +1,7 @@
 ---
 display_name: BookOrbit Development
 description: Provision Docker workspaces for BookOrbit development with Node 24, PostgreSQL 18, VS Code Web, and persistent project data.
-icon: ../../../../.icons/docker.svg
+icon: ../../../../.icons/bookorbit.png
 verified: false
 tags: [bookorbit, nodejs, postgres, docker]
 ---

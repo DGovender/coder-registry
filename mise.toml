@@ -26,8 +26,12 @@ run = [
   { task = "template:check", args = ["{{ usage.template }}"] },
   '''
 source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
+icon_args=()
+if [[ $namespace == darieng && $template == bookorbit ]]; then
+  icon_args=(--icon "https://raw.githubusercontent.com/bookorbit/bookorbit/main/docs/images/bookorbit-icon.png")
+fi
 printf 'Publishing %s/%s as %s.\n' "$namespace" "$template" "$template"
-exec coder templates push "$template" -d .
+exec coder templates push "$template" -d . "${icon_args[@]}"
 ''',
 ]
 
