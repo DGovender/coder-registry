@@ -4,8 +4,8 @@ terraform = "latest"
 
 [task_templates.template]
 shell = "bash -eu -c"
-usage = 'arg "<template>" help="Template name under registry/darieng/templates"'
-dir = "registry/darieng/templates"
+usage = 'arg "<template>" help="A unique template name, darieng/name, or mip/name"'
+dir = "registry"
 
 [tasks."template:check"]
 extends = "template"
@@ -20,13 +20,14 @@ terraform validate
 [tasks."template:push"]
 extends = "template"
 description = "Validate and publish a template to the current Coder deployment"
-confirm = { message = "Push and activate {{ usage.template }} on the current Coder deployment?", default = "no" }
+confirm = { message = "Publish the template selected by {{ usage.template }} on the current Coder deployment?", default = "no" }
 raw = true
 run = [
   { task = "template:check", args = ["{{ usage.template }}"] },
   '''
 source "$MISE_CONFIG_ROOT/scripts/enter-template.sh" "${usage_template:?}"
-exec coder templates push "$usage_template" -d .
+printf 'Publishing %s/%s as %s.\n' "$namespace" "$template" "$template"
+exec coder templates push "$template" -d .
 ''',
 ]
 
@@ -39,5 +40,5 @@ if [[ ! -f build/Dockerfile ]]; then
   printf 'Template has no build/Dockerfile: %s\n' "$usage_template" >&2
   exit 1
 fi
-exec docker build --tag "coder-$usage_template:local-smoke" build
+exec docker build --tag "coder-$template:local-smoke" build
 '''
