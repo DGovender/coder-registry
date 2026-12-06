@@ -19,8 +19,8 @@ terraform validate
 
 [tasks."template:push"]
 extends = "template"
-description = "Validate and publish a template to the current Coder deployment"
-confirm = { message = "Publish the template selected by {{ usage.template }} on the current Coder deployment?", default = "no" }
+description = "Validate and publish a template to its matching Coder organization"
+confirm = { message = "Publish {{ usage.template }} to its matching organization on the current Coder deployment?", default = "no" }
 raw = true
 run = [
   { task = "template:check", args = ["{{ usage.template }}"] },
@@ -30,8 +30,8 @@ icon_args=()
 if [[ $namespace == darieng && $template == bookorbit ]]; then
   icon_args=(--icon "https://raw.githubusercontent.com/bookorbit/bookorbit/main/docs/images/bookorbit-icon.png")
 fi
-printf 'Publishing %s/%s as %s.\n' "$namespace" "$template" "$template"
-exec coder templates push "$template" -d . "${icon_args[@]}"
+printf 'Publishing %s to the %s Coder organization.\n' "$template" "$template_org"
+exec coder templates push "$template" --org "$template_org" -d . "${icon_args[@]}"
 ''',
 ]
 

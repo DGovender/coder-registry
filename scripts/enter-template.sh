@@ -38,5 +38,5 @@ if [[ ! -f "$template_dir/main.tf" ]]; then
   return 1
 fi
 
-
+template_org="$namespace"
 cd -- "$template_dir"
