@@ -14,6 +14,8 @@ Provision a Docker-based Coder workspace for contributing to [BookOrbit](https:/
 
 The Coder provisioner host must have access to a Docker daemon. If Coder runs in a container, make its Docker socket available to the provisioner and grant its process access to that socket. The workspace image is built on the provisioner host, so that host also needs outbound access to the Microsoft container registry, Docker Hub, npm, and the selected Git repository.
 
+Configure [Coder wildcard application URLs](https://coder.com/docs/admin/networking/wildcard-access-url) on the dashboard host. BookOrbit derives its public origin from the dashboard URL without any template input: a dashboard at `https://coder.example.com` needs the wildcard host `*.coder.example.com`. A separate app domain or wildcard suffix is not supported by this template.
+
 For a private BookOrbit fork, configure GitHub external authentication in Coder before creating a workspace. Enter the fork's HTTPS URL when creating the workspace. The default points to the maintainer's BookOrbit fork.
 
 ## Architecture

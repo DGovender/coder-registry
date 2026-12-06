@@ -49,9 +49,8 @@ locals {
   network_name            = "coder-${data.coder_workspace.me.id}-bookorbit"
   git_author_name         = coalesce(data.coder_workspace_owner.me.full_name, data.coder_workspace_owner.me.name)
   git_author_email        = data.coder_workspace_owner.me.email
-  wildcard_access_url     = "https://*.dev.darieng.com"
   bookorbit_app_subdomain = "bookorbit--${lower(data.coder_workspace.me.name)}--${lower(data.coder_workspace_owner.me.name)}"
-  bookorbit_app_url       = replace(local.wildcard_access_url, "*", local.bookorbit_app_subdomain)
+  bookorbit_app_url       = replace(trimsuffix(data.coder_workspace.me.access_url, "/"), "://", "://${local.bookorbit_app_subdomain}.")
   setup_script            = <<-EOT
     set -euo pipefail
 
