@@ -37,6 +37,12 @@ case "$namespace/$template" in
   darieng/gitcomet)
     icon_args=(--icon "https://raw.githubusercontent.com/Auto-Explore/GitComet/583eece3d4759b7078eecfffbcb767f7b218c04c/assets/gitcomet-512.png")
     ;;
+  darieng/octarine-rs)
+    icon_args=(--icon "https://octarine.app/favicon.svg")
+    ;;
+  darieng/zed)
+    icon_args=(--icon "https://raw.githubusercontent.com/zed-industries/zed/main/crates/zed/resources/app-icon.png")
+    ;;
 esac
 printf 'Publishing %s to the %s Coder organization.\n' "$template" "$template_org"
 exec coder templates push "$template" --org "$template_org" -d . "${icon_args[@]}"
