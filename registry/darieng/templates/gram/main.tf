@@ -19,6 +19,7 @@ provider "docker" {
   host = var.docker_socket != "" ? var.docker_socket : null
 }
 
+data "coder_provisioner" "me" {}
 data "coder_workspace" "me" {}
 data "coder_workspace_owner" "me" {}
 
@@ -32,7 +33,7 @@ locals {
 }
 
 resource "coder_agent" "main" {
-  arch = "amd64"
+  arch = data.coder_provisioner.me.arch
   os   = "linux"
 
   metadata {
@@ -84,7 +85,7 @@ resource "docker_image" "workspace" {
 
   build {
     context  = "${path.module}/build"
-    platform = "linux/amd64"
+    platform = "linux/${data.coder_provisioner.me.arch}"
   }
 
   triggers = {
@@ -143,6 +144,6 @@ resource "coder_metadata" "workspace" {
 
   item {
     key   = "Image"
-    value = "Ubuntu 22.04 (linux/amd64)"
+    value = "Ubuntu 22.04 (linux/${data.coder_provisioner.me.arch})"
   }
 }

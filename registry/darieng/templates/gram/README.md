@@ -12,7 +12,7 @@ Provision a headless Ubuntu 22.04 Docker workspace for building and testing [Gra
 
 ## Prerequisites
 
-The Coder provisioner needs access to an amd64 Linux Docker daemon. The provisioner and Docker host need access to the Coder and Terraform registries, Docker Hub, Ubuntu package mirrors, and Rustup. The workspace needs outbound access to Codeberg, Rust distribution servers, crates.io and the Git hosts used by Cargo dependencies, and GitHub for the WASI SDK. Plan for about 16 GB of RAM and enough disk for the Rust toolchain and build artifacts. File Sync requires Coder Desktop and a Coder deployment running v2.20.0 or later.
+The Coder provisioner needs access to a Linux Docker daemon on the same architecture (`amd64` or `arm64`). The image and workspace agent use the provisioner's architecture. The provisioner and Docker host need access to the Coder and Terraform registries, Docker Hub, Ubuntu package mirrors, and Rustup. The workspace needs outbound access to Codeberg, Rust distribution servers, crates.io and the Git hosts used by Cargo dependencies, and GitHub for the WASI SDK. Plan for about 16 GB of RAM and enough disk for the Rust toolchain and build artifacts. File Sync requires Coder Desktop and a Coder deployment running v2.20.0 or later.
 
 ## Architecture
 
