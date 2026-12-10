@@ -65,7 +65,7 @@ module "git_clone" {
   source      = "registry.coder.com/coder/git-clone/coder"
   version     = "2.0.5"
   agent_id    = coder_agent.main.id
-  url         = "https://codeberg.org/GramEditor/gram.git"
+  url         = "https://codeberg.org/darieng/gram.git"
   base_dir    = local.home_dir
   folder_name = "gram"
 }
