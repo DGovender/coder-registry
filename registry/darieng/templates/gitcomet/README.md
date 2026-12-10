@@ -24,7 +24,7 @@ The Git Clone module checks out upstream `dev` into `~/gitcomet` with submodules
 
 ## Build and test on Linux
 
-Open a workspace terminal or connect with `coder ssh`. Run `rustup install` from the checkout to install the toolchain and components selected by `rust-toolchain.toml`. Linux build outputs and test reports are stored under `~/.cache/gitcomet` rather than in the source directory.
+Open a workspace terminal, connect with `coder ssh`, or use the Zed button to open `~/gitcomet` in your local Zed over Coder SSH. The button requires Coder Desktop or `coder config-ssh`; it does not launch GitComet. Run `rustup install` from the checkout to install the toolchain and components selected by `rust-toolchain.toml`. Linux build outputs and test reports are stored under `~/.cache/gitcomet` rather than in the source directory.
 
 ```bash
 cd ~/gitcomet

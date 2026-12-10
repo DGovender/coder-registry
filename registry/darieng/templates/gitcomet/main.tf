@@ -144,3 +144,11 @@ module "git_clone" {
   folder_name = "gitcomet"
   extra_args  = ["--recurse-submodules"]
 }
+
+module "zed" {
+  count    = data.coder_workspace.me.start_count
+  source   = "registry.coder.com/coder/zed/coder"
+  version  = "1.1.5"
+  agent_id = coder_agent.main.id
+  folder   = "${local.home_dir}/gitcomet"
+}
