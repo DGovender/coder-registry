@@ -26,9 +26,9 @@ data "coder_workspace_owner" "me" {}
 data "coder_parameter" "repository_url" {
   name         = "repository_url"
   display_name = "BookOrbit repository"
-  description  = "Git URL cloned into the workspace. Use your BookOrbit fork to contribute changes."
+  description  = "HTTPS Git URL cloned on first start. Defaults to upstream BookOrbit."
   type         = "string"
-  default      = "https://github.com/DGovender/bookorbit.git"
+  default      = "https://github.com/bookorbit/bookorbit.git"
   mutable      = false
   validation {
     # Coder's web form evaluates this with JavaScript RegExp, which does not
@@ -316,14 +316,14 @@ resource "coder_app" "bookorbit" {
   agent_id     = coder_agent.main.id
   slug         = "bookorbit"
   display_name = "BookOrbit"
-  url          = "http://localhost:5173"
+  url          = "http://localhost:6263"
   icon         = "/emojis/1f4da.png"
   share        = "owner"
   subdomain    = true
   order        = 3
 
   healthcheck {
-    url       = "http://localhost:5173"
+    url       = "http://localhost:6263"
     interval  = 5
     threshold = 12
   }

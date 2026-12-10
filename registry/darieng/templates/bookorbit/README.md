@@ -16,13 +16,13 @@ The Coder provisioner host must have access to a Docker daemon. If Coder runs in
 
 Configure [Coder wildcard application URLs](https://coder.com/docs/admin/networking/wildcard-access-url) on the dashboard host. BookOrbit derives its public origin from the dashboard URL without any template input: a dashboard at `https://coder.example.com` needs the wildcard host `*.coder.example.com`. A separate app domain or wildcard suffix is not supported by this template.
 
-For a private BookOrbit fork, configure GitHub external authentication in Coder before creating a workspace. Enter the fork's HTTPS URL when creating the workspace. The default points to the maintainer's BookOrbit fork.
+The default checkout is public upstream BookOrbit and does not require GitHub authentication. To contribute, add your fork as a separate remote in the workspace and connect GitHub external authentication before pushing. You can also select a fork’s HTTPS URL when creating the workspace.
 
 ## Architecture
 
 The template builds a Node 24 development image and creates a Docker workspace container linked to a PostgreSQL 18 container on a workspace-private network. The database and the developer home directory are persisted in Docker volumes; the containers and private network are recreated when a workspace is started.
 
-On each workspace start, Coder clones the configured repository if it is not already present, installs locked pnpm dependencies, waits for PostgreSQL, applies migrations, and starts BookOrbit. The BookOrbit app is available through the workspace dashboard on port 5173. VS Code Web opens the cloned project in the browser, while Zed opens it through the Coder SSH configuration.
+On each workspace start, Coder clones the configured repository if it is not already present, installs locked pnpm dependencies, waits for PostgreSQL, applies migrations, and starts BookOrbit. The BookOrbit app is available through the workspace dashboard on port 6263. VS Code Web opens the cloned project in the browser, while Zed opens it through the Coder SSH configuration.
 
 Git uses your Coder profile for commit authorship by default. You can set a different commit identity in the workspace settings. The selected identity applies throughout that workspace and is written to its persistent `~/.gitconfig` at startup; it does not change which GitHub account authenticates.
 
