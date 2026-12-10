@@ -23,6 +23,10 @@ data "coder_provisioner" "me" {}
 data "coder_workspace" "me" {}
 data "coder_workspace_owner" "me" {}
 
+data "coder_external_auth" "codeberg" {
+  id = "codeberg"
+}
+
 locals {
   home_dir = "/home/coder"
   labels = {
@@ -78,6 +82,14 @@ module "git_config" {
   agent_id              = coder_agent.main.id
   allow_username_change = true
   allow_email_change    = true
+}
+
+module "zed" {
+  count    = data.coder_workspace.me.start_count
+  source   = "registry.coder.com/coder/zed/coder"
+  version  = "1.1.5"
+  agent_id = coder_agent.main.id
+  folder   = "${local.home_dir}/gram"
 }
 
 resource "docker_image" "workspace" {

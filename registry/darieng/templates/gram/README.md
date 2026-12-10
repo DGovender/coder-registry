@@ -14,11 +14,15 @@ Provision a headless Ubuntu 22.04 Docker workspace for building and testing [Gra
 
 The Coder provisioner needs access to a Linux Docker daemon on the same architecture (`amd64` or `arm64`). The image and workspace agent use the provisioner's architecture. The provisioner and Docker host need access to the Coder and Terraform registries, Docker Hub, Ubuntu package mirrors, and Rustup. The workspace needs outbound access to Codeberg, Rust distribution servers, crates.io and the Git hosts used by Cargo dependencies, and GitHub for the WASI SDK. Plan for about 16 GB of RAM and enough disk for the Rust toolchain and build artifacts. File Sync requires Coder Desktop and a Coder deployment running v2.20.0 or later.
 
+The Coder deployment must define an external authentication provider with ID `codeberg` that matches `codeberg.org`. Connect your Codeberg account in Coder before starting the workspace.
+
 ## Architecture
 
 The Docker image contains Rustup and the native build dependencies from Gram's Ubuntu setup. The container is replaced on stop/start, while a Docker volume at `/home/coder` retains the checkout, Git configuration, toolchains, Cargo cache, and build output. There are no service containers or GUI processes.
 
-The workspace clones the public Codeberg repository into `/home/coder/gram` on first start. It does not fetch, pull, compile, or test on subsequent starts. Git commit identity defaults to your Coder profile; set an override in workspace settings if needed. This configures authorship, not Codeberg push credentials. For a personal workflow, add your fork as a separate Git remote from the workspace terminal.
+The workspace clones the [darieng Gram fork](https://codeberg.org/darieng/gram) into `/home/coder/gram` on first start. Coder's Git credential helper supplies the linked Codeberg credentials for HTTPS Git operations; the template does not pass a token to the clone module. The template does not fetch, pull, compile, or test on subsequent starts. Git commit identity defaults to your Coder profile; set an override in workspace settings if needed. This configures authorship, not Codeberg credentials.
+
+The Zed workspace button opens `/home/coder/gram` over Coder SSH. Connect with Coder Desktop or run `coder config-ssh` locally before using it.
 
 ## Build and test
 
